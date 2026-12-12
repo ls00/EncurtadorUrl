@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light" data-type="software" data-radius="round" data-buttons="solid" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Encurta: encurtador de links para equipes</title>
+  <meta name="description" content="Encurte links, copie o endereço curto e acompanhe os últimos resultados.">
+  <meta name="site-kind" content="software">
+  <meta name="page-type" content="software">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Encurta: encurtador de links">
+  <meta property="og:description" content="Encurte links sem complicação.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f7f2">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/system.css">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("m-enter");setTimeout(function(){document.documentElement.classList.add("m-enter-done")},700)</script>
+</head>
+<body>
+  <!-- kind: software
+       deal: palette soot-pale-lime, pairing geist, hero split-style app frame, nav nav-centre,
+       footer footer-columns, close type, rhythm space, buttons solid, mark arc
+       Voice: technical-dry, exact and direct; hero names the task, copy stays concise.
+       Moment: hero entrance and the link window settle once on load. -->
+  <header class="nav">
+    <div class="wrap nav__bar">
+      <a class="nav__logo" href="#top" aria-label="Encurta, início">
+        <span class="mark" aria-hidden="true"><span></span></span>
+        <span>Encurta</span>
+      </a>
+      <nav class="nav__links" aria-label="Navegação principal">
+        <a class="nav__link" href="#encurtar">Encurtar</a>
+        <a class="nav__link" href="#links">Meus links</a>
+        <a class="nav__link" href="#como-funciona">Como funciona</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.5"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"></path>
+          </svg>
+        </button>
+        <a class="btn btn--primary nav__button" href="#encurtar">Criar link</a>
+      </div>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="encurtar" aria-labelledby="hero-title" data-enter>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-title">Encurtador de links para URLs.</h1>
+          <p class="hero__lead">Cole um endereço longo e gere uma versão curta pronta para compartilhar.</p>
+
+          <form class="shorten-form" id="shorten-form" novalidate>
+            <label for="url-input">Endereço original</label>
+            <div class="input-row">
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l2-2a5 5 0 0 0-7.07-7.07l-1.15 1.15M14 11a5 5 0 0 0-7.54-.54l-2 2a5 5 0 0 0 7.07 7.07l1.15-1.15"></path></svg>
+                <input id="url-input" name="url" type="url" inputmode="url" autocomplete="url" placeholder="https://exemplo.com/artigo/muito-longo" required>
+              </div>
+              <button class="btn btn--primary shorten-button" type="submit">
+                <span>Encurtar link</span>
+                <svg class="button-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"></path></svg>
+              </button>
+            </div>
+            <p class="field-error" id="field-error" role="alert"></p>
+          </form>
+
+          <div class="result" id="result" aria-live="polite" hidden>
+            <div>
+              <p class="result__label">Seu link curto</p>
+              <a class="result__url" id="result-url" href="#encurtar" target="_blank" rel="noopener"></a>
+            </div>
+            <button class="copy-button" id="copy-button" type="button" aria-label="Copiar link curto">
+              <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"></path></svg>
+              <svg class="check-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg>
+              <span>Copiar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero__visual frame" data-visual aria-label="Prévia de um link encurtado">
+          <div class="preview-window">
+            <div class="window-bar">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="window-name">Novo link</span>
+              <span class="window-status">Ativo</span>
+            </div>
+            <div class="preview-body">
+              <div class="preview-row preview-row--origin">
+                <span>Destino</span>
+                <div class="address-preview">
+                  <span class="site-mark">E</span>
+                  <div>
+                    <strong>exemplo.com</strong>
+                    <small>/artigos/estrategia-de-links</small>
+                  </div>
+                </div>
+              </div>
+              <div class="preview-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"></path></svg>
+              </div>
+              <div class="preview-row preview-row--short">
+                <span>Link curto</span>
+                <div class="short-preview">
+                  <strong id="preview-url">encur.ta/abc123</strong>
+                  <button type="button" aria-label="Copiar endereço curto">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"></path></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="preview-meta">
+                <div><span>Visitas</span><strong>0</strong></div>
+                <div><span>Criado agora</span><strong>Hoje</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="links-section" id="links" aria-labelledby="links-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Histórico local</p>
+            <h2 id="links-title">Links recentes</h2>
+          </div>
+          <button class="clear-button" id="clear-history" type="button" hidden>Limpar histórico</button>
+        </div>
+        <div class="history" id="history">
+          <div class="empty-state" id="empty-state" data-visual>
+            <span class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l2-2a5 5 0 0 0-7.07-7.07l-1.15 1.15M14 11a5 5 0 0 0-7.54-.54l-2 2a5 5 0 0 0 7.07 7.07l1.15-1.15"></path></svg>
+            </span>
+            <p>Nenhum link criado ainda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section" id="como-funciona" aria-labelledby="how-title">
+      <div class="wrap how-grid">
+        <h2 id="how-title">Etapas do encurtamento</h2>
+        <ol class="steps" data-visual>
+          <li><span>01</span><div><h3>Endereço original</h3><p>Adicione a URL completa que precisa compartilhar.</p></div></li>
+          <li><span>02</span><div><h3>Criação do link curto</h3><p>Receba o novo endereço em um único clique.</p></div></li>
+          <li><span>03</span><div><h3>Cópia do resultado</h3><p>Use o novo endereço em mensagens ou redes.</p></div></li>
+        </ol>
+        <a class="btn btn--primary how-action" href="#encurtar">Criar link</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer closing">
+    <div class="wrap footer__inner">
+      <a class="nav__logo" href="#top"><span class="mark" aria-hidden="true"><span></span></span><span>Encurta</span></a>
+      <p>&copy; 2026 Encurta</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
